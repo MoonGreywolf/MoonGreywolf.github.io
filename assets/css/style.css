@@ -1,0 +1,278 @@
+/* ==========================================================================
+   Haoran Zhang · personal homepage
+   A quiet, framed academic layout inspired by Jiyuan Zhang's homepage.
+   Static HTML/CSS, no build step and no JavaScript.
+   ========================================================================== */
+
+@font-face {
+  font-family: "PT Sans";
+  src: local("PT Sans"), url("../fonts/PTSans-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "PT Sans";
+  src: local("PT Sans Bold"), url("../fonts/PTSans-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --frame-width: 1050px;
+  --content-width: 780px;
+
+  --page-bg: #d3d4db;
+  --sheet-bg: #ffffff;
+  --ink: #212228;
+  --muted: #6d7079;
+  --header-bg: #2d2e36;
+  --header-ink: #ffffff;
+  --link: #6688ff;
+  --frame-shadow: #c5c7cf;
+
+  --font-sans: "PT Sans", -apple-system, "Helvetica Neue", "Segoe UI", Roboto,
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC",
+    sans-serif;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page-bg: #18181d;
+    --sheet-bg: #212228;
+    --ink: #ffffff;
+    --muted: #9a9ca5;
+    --header-bg: #212228;
+    --header-ink: #ffffff;
+    --link: #6688ff;
+    --frame-shadow: #33353e;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--page-bg);
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--frame-width);
+  min-height: 100vh;
+  margin: 0 auto;
+  background: var(--sheet-bg);
+  box-shadow: 0 0 0.3em var(--frame-shadow);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+body.lang-zh {
+  line-height: 1.8;
+}
+
+::selection {
+  background: var(--link);
+  color: #ffffff;
+}
+
+.skip-link {
+  position: absolute;
+  top: -4rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 0.45rem 0.75rem;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--sheet-bg);
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+.site-header {
+  flex: 0 0 auto;
+  background: var(--header-bg);
+  color: var(--header-ink);
+}
+
+.wrap {
+  width: min(calc(100% - 2.5rem), var(--content-width));
+  margin-inline: auto;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem 1.2rem;
+  min-height: 94px;
+  padding-block: 1.15rem;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.4;
+}
+
+.site-title {
+  margin: 0;
+  color: var(--header-ink);
+  font-size: 1.25rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.site-title a {
+  color: inherit;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.4rem 1.15rem;
+  font-size: 1.05rem;
+  line-height: 1.5;
+}
+
+.site-nav a {
+  color: var(--header-ink);
+}
+
+.site-nav a:hover {
+  text-decoration: underline;
+}
+
+main {
+  flex: 1 0 auto;
+  padding-block: 2.25rem 4rem;
+}
+
+section {
+  scroll-margin-top: 1.5rem;
+}
+
+section + section {
+  margin-top: 2.7rem;
+}
+
+section > :last-child {
+  margin-bottom: 0;
+}
+
+h2 {
+  margin: 0 0 0.85rem;
+  color: var(--ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+p {
+  margin: 0 0 0.95rem;
+  overflow-wrap: break-word;
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+ul {
+  margin: 0.35rem 0 1rem;
+  padding-left: 1.3rem;
+}
+
+li {
+  margin: 0.28rem 0;
+}
+
+li::marker {
+  color: var(--muted);
+}
+
+strong,
+b {
+  font-weight: 600;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+a:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--link);
+  outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+  .wrap {
+    width: calc(100% - 2rem);
+  }
+
+  .header-inner {
+    min-height: 0;
+    padding-block: 1.1rem 0.95rem;
+    gap: 0.35rem 1rem;
+  }
+
+  .site-title {
+    font-size: 1.14rem;
+  }
+
+  .site-nav {
+    flex-basis: 100%;
+    justify-content: flex-start;
+    gap: 0.3rem 0.95rem;
+    font-size: 0.98rem;
+  }
+
+  main {
+    padding-block: 1.8rem 3rem;
+  }
+
+  section + section {
+    margin-top: 2.2rem;
+  }
+
+  h2 {
+    font-size: 1.35rem;
+  }
+
+  p {
+    text-align: left;
+  }
+}
+
+@media (max-width: 380px) {
+  .site-title {
+    font-size: 1.05rem;
+  }
+
+  .site-nav {
+    gap: 0.25rem 0.75rem;
+    font-size: 0.94rem;
+  }
+}
